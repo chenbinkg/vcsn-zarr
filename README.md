@@ -1,4 +1,4 @@
-# NIWA VCSN Zarr Store
+# Data Platform VCSN Zarr Store
 
 To manage VCSN Zarr store refresh for data platform project.
 
