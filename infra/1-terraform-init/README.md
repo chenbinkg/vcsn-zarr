@@ -8,7 +8,7 @@ The files in this directory set up Terraform [remote state](https://developer.ha
 2. Run the following:
 ```
 cd infra/1-terraform-init
-export ENVIRONMENT=DEV
+export ENVIRONMENT=dev
 export TF_VAR_environment={$ENVIRONMENT}
 
 terraform init
