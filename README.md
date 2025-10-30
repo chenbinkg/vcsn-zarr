@@ -165,17 +165,17 @@ terraform apply plan.tfplan
 ```
 
 2. Deploy terraform scripts:
-   Initialize Terraform with S3 backend:
-   ```bash
-   cd infra/2-vcsn-zarr
-   export AWS_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
-   terraform init -backend-config="bucket=${MAIN_PROJECT}-${ENVIRONMENT}-${AWS_ACCOUNT_ID}-terraform-state" -backend-config="key=${PROJECT_CODE}/${PROJECT_NAME}/${ENVIRONMENT}.tfstate"
-   ```
+Initialize Terraform with S3 backend:
+```bash
+cd infra/2-vcsn-zarr
+export AWS_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+terraform init -backend-config="bucket=${MAIN_PROJECT}-${ENVIRONMENT}-${AWS_ACCOUNT_ID}-terraform-state" -backend-config="key=${PROJECT_CODE}/${PROJECT_NAME}/${ENVIRONMENT}.tfstate"
+```
 
-   Review the plan:
-   ```bash
-   terraform plan -out=plan.tfplan -var="environment=${ENVIRONMENT}"
-   ```
+Review the plan:
+```bash
+terraform plan -out=plan.tfplan -var="environment=${ENVIRONMENT}"
+```
 
    Apply the changes with SSH-key:
    ```bash
