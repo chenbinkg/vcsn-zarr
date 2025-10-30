@@ -5,7 +5,7 @@ The files in this directory set up Terraform [remote state](https://developer.ha
 ## How to run this?
 
 1. Make sure you are authenticated with the right AWS account. You might want to check it with `aws sts get-caller-identity`
-2. Run the following:
+2. Set environment either to dev, test, or prod, and run the following:
 ```
 cd infra/1-terraform-init
 export ENVIRONMENT=dev

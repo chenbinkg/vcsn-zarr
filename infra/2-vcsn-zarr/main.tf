@@ -8,5 +8,6 @@ locals {
     ProjectName = var.project_name
     Environment = var.environment
   }
+  name_prefix = "${var.project_name}-${var.environment}"
 }
 
