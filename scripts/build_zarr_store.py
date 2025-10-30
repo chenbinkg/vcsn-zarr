@@ -487,6 +487,7 @@ if __name__ == "__main__":
                 data = df[[sensor]].values[ts_idx:te_idx]
                 future = client.submit(
                     write_data, 
+                    root,
                     data.reshape(data.shape[0], 1, 1), 
                     sensor, 
                     ts_idx, 

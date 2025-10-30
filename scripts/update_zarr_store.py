@@ -169,6 +169,7 @@ def write_data(root, data, sensor, ts_idx, te_idx, lat_idx, lon_idx):
     root[sensor][ts_idx:te_idx, lat_idx:lat_idx+1, lon_idx:lon_idx+1] = data
     return root
 
+
 if __name__ == "__main__":
     '''
     Run this script to list all CSV files in the specified S3 bucket.
@@ -296,7 +297,8 @@ if __name__ == "__main__":
         path=s3_zarr_path,
         fs=s3
     )
-    root = zarr.group(store=store, overwrite=True)
+    root = zarr.group(store=store, overwrite=False)
+
     print(f"Successfully connected to Zarr store at: s3://{s3_zarr_path}")
     print(f"Root group contents: {list(root.keys())}")
 
@@ -343,6 +345,7 @@ if __name__ == "__main__":
                 data = df[[sensor]].values[ts_idx:te_idx]
                 future = client.submit(
                     write_data, 
+                    root,
                     data.reshape(data.shape[0], 1, 1), 
                     sensor, 
                     ts_idx, 
